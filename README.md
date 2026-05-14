@@ -177,17 +177,3 @@ ping google.com
 
 ---
 
-# 🎯 Project Goal
-
-This project demonstrates:
-> Deep understanding of how network packets travel through layers and how raw data is converted into meaningful information.
-
----
-
-# 👨‍💻 Author
-
-Built for learning:
-- Networking
-- Cybersecurity fundamentals
-- Packet analysis
-- Low-level Python programming
