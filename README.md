@@ -1,71 +1,75 @@
-# Python Network Packet Sniffer
+# Python Network Packet Sniffer (Advanced)
 
-A modular Python-based network packet sniffer built using raw sockets.
-
-This project captures live network traffic and analyzes multiple protocols including:
-
-- IPv4
-- TCP
-- UDP
-- ICMP
-- DNS
-
-The sniffer can:
-- Capture live packets
-- Decode IPv4 headers
-- Parse TCP/UDP/ICMP packets
-- Analyze TCP flags
-- Extract payload data
-- Display packet hex dumps
-- Detect HTTP/HTTPS traffic
-- Parse DNS queries and domain names
+A real-time network packet sniffer built in Python using raw sockets.
+It captures live network traffic and performs deep packet inspection across multiple protocol layers.
 
 ---
 
-# Features
+# 🔥 Features
 
-## IPv4 Parsing
-- Version
-- Header Length
-- TTL
-- Protocol
-- Source IP
-- Destination IP
+## 🧠 Network Layer
+- IPv4 packet parsing
+- Protocol detection (TCP / UDP / ICMP)
 
-## TCP Analysis
-- Source/Destination Ports
-- Sequence/Acknowledgement Numbers
-- TCP Flags
-- Window Size
-- Payload Extraction
-- HTTP/HTTPS Detection
+## 🚦 Transport Layer
+### TCP Analysis
+- Source / Destination ports
+- Sequence & Acknowledgement numbers
+- Data offset extraction
+- Full TCP flag decoding:
+  - SYN (Connection start)
+  - ACK (Acknowledgement)
+  - FIN (Connection close)
+  - RST (Connection reset)
+  - PSH (Push data immediately)
+  - URG (Urgent data)
+- HTTPS detection (port 443)
+- Payload extraction and classification
 
-## UDP Analysis
-- UDP Header Parsing
-- DNS Detection
-- QUIC/HTTP3 Detection
-- Payload Analysis
+### UDP Analysis
+- Source / Destination ports
+- Length & checksum
+- Service detection:
+  - DNS
+  - DHCP
+  - NTP
+  - QUIC / HTTP3
+- DNS packet parsing (domain extraction)
 
-## ICMP Analysis
-- Echo Requests
-- Echo Replies
-- Type/Code Parsing
-
-## DNS Parser
-- Transaction ID
-- Requested Domain Extraction
-- Query Type Parsing
-
-## Payload Inspection
-- Hex Dump Viewer
-- ASCII Payload Preview
-- Binary Payload Detection
+### ICMP Analysis
+- Type and code parsing
+- Echo Request / Reply detection (Ping monitoring)
 
 ---
 
-# Project Structure
+## 🌐 Application Layer Features
+- DNS query extraction (domain names like google.com)
+- HTTP payload detection
+- TLS/HTTPS encrypted traffic detection
 
-```text
+---
+
+## 📦 Payload Inspection
+- Hex dump viewer
+- ASCII decoding (if readable)
+- Binary/encrypted detection handling
+- Smart payload classification:
+  - Control packets (SYN/ACK/FIN)
+  - Application data
+  - Encrypted traffic
+
+---
+
+## 🖥️ Live Packet Display
+- Packet numbering
+- Timestamp logging
+- Clean structured output per packet
+
+---
+
+# 🏗️ Project Structure
+
+```
 Packet_Sniffer/
 │
 ├── main.py
@@ -75,103 +79,115 @@ Packet_Sniffer/
 ├── icmp.py
 ├── dns.py
 ├── README.md
-└── .gitignore
+├── .gitignore
 ```
 
 ---
 
-# Requirements
+# ⚙️ Requirements
 
 - Python 3.x
-- Windows (Administrator mode required)
-- Raw socket support
+- Windows OS (Admin required for raw sockets)
+- Internet connection for live traffic
 
 ---
 
-# How to Run
+# 🚀 How to Run
 
-## 1. Clone Repository
-
+## 1. Clone the repository
 ```bash
-git clone <your-repo-link>
-cd Packet_Sniffer
+git clone https://github.com/your-username/python-network-packet-sniffer.git
+cd python-network-packet-sniffer
 ```
 
-## 2. Create Virtual Environment
-
+## 2. Create virtual environment
 ```bash
 python -m venv venv
 ```
 
-## 3. Activate Virtual Environment
+## 3. Activate environment
 
-### Windows
-
+Windows:
 ```bash
 venv\Scripts\activate
 ```
 
----
+## 4. Run as Administrator
+Raw socket access requires admin privileges.
 
-## 4. Run the Sniffer
-
-Run PowerShell or CMD as Administrator:
-
+## 5. Start sniffer
 ```bash
 python main.py
 ```
 
 ---
 
-# Testing
+# 🧪 Testing Traffic
 
-## Generate TCP Traffic
+Generate network traffic:
 
-```bash
-curl http://example.com
-```
-
-## Generate DNS Traffic
-
+## DNS traffic
 ```bash
 nslookup google.com
 ```
 
-## Generate ICMP Traffic
+## HTTP traffic
+```bash
+curl http://example.com
+```
 
+## ICMP traffic
 ```bash
 ping google.com
 ```
 
 ---
 
-# Important Notes
+# 🧠 What You Learn from This Project
 
-- HTTPS payloads are encrypted and may appear unreadable.
-- Some UDP payloads are binary encoded.
-- Administrator privileges are required for raw sockets on Windows.
-
----
-
-# Future Improvements
-
-- ARP Parsing
-- Ethernet Frame Parsing
-- IPv6 Support
-- Packet Filtering
-- PCAP File Export
-- Multi-threaded Capture
-- GUI Dashboard
-- Wireshark-style Protocol Dissection
+- Raw socket programming
+- Packet capturing at OS level
+- Network protocol structure (IPv4, TCP, UDP, ICMP)
+- DNS protocol parsing
+- Bitwise operations (TCP flags)
+- Payload decoding techniques
+- Real-time data analysis
 
 ---
 
-# Educational Purpose
+# ⚠️ Important Notes
 
-This project was built to learn:
-- Computer Networking
-- Raw Socket Programming
-- Packet Analysis
-- Protocol Structures
-- Binary Data Parsing
-- Network Security Fundamentals
+- HTTPS payloads are encrypted (cannot be read directly)
+- Some UDP traffic is binary or compressed
+- Must run with Administrator privileges
+- Works best on Windows (due to RCVALL usage)
+
+---
+
+# 🚀 Future Improvements
+
+- Packet filtering system (by IP / port)
+- Save packets to PCAP file
+- Live GUI dashboard (Tkinter / PyQt)
+- Wireshark-like protocol tree view
+- IPv6 support
+- ARP packet analysis
+- Multi-threaded capture engine
+- Export logs to JSON/CSV
+
+---
+
+# 🎯 Project Goal
+
+This project demonstrates:
+> Deep understanding of how network packets travel through layers and how raw data is converted into meaningful information.
+
+---
+
+# 👨‍💻 Author
+
+Built for learning:
+- Networking
+- Cybersecurity fundamentals
+- Packet analysis
+- Low-level Python programming
